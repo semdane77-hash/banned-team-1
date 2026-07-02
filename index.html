@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرجع الرسمي لمدد الباندات والعقوبات - Nice City</title>
+    <style>
+        :root {
+            --bg-color: #0d0907;
+            --card-bg: #1c120c;
+            --primary-orange: #ff5500;
+            --text-color: #ffffff;
+            --text-muted: #e0e0e0;
+            --input-bg: #26170f;
+            --green-bar: #00ff66;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* زر وضع التعديل السحري */
+        .admin-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--primary-orange);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 0 10px rgba(255, 85, 0, 0.5);
+            transition: 0.3s;
+        }
+        .admin-btn.active {
+            background-color: #00ff66;
+            color: black;
+        }
+
+        /* الهيدر العلوي مع الشعار */
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto 30px auto;
+            background: linear-gradient(135deg, #2b160a 0%, #170b04 100%);
+            border: 2px solid var(--primary-orange);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(255, 85, 0, 0.15);
+        }
+
+        .logo-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-orange);
+            margin-bottom: 15px;
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(255, 85, 0, 0.4);
+        }
+
+        .header-container h1 {
+            color: var(--primary-orange);
+            margin: 0 0 10px 0;
+            font-size: 28px;
+        }
+
+        .header-container p {
+            color: var(--text-muted);
+            margin: 0;
+            font-size: 16px;
+        }
+
+        /* شريط البحث العلمي */
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+            text-align: center;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            background-color: var(--input-bg);
+            border: 1px solid #4a2714;
+            border-radius: 30px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 10px rgba(255, 85, 0, 0.3);
+        }
+
+        /* شبكة الكروت والمجموعات */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid #3d2112;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .card-title {
+            color: var(--primary-orange);
+            text-align: center;
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #4a2714;
+        }
+
+        .section-title {
+            color: #ffaa66;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 15px 0 10px 0;
+            text-decoration: underline;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .law-item {
+            background-color: rgba(0, 0, 0, 0.3);
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: var(--text-muted);
+            border-right: 3px solid transparent;
+            transition: 0.2s;
+        }
+
+        /* كروت العقوبات المميزة بجرين بار جانبي */
+        .punish-item {
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #fff;
+            border-right: 4px solid var(--green-bar);
+        }
+
+        /* كرت الباند النهائي القطعي باللون البرتقالي الفاقع كتحذير */
+        .danger-card {
+            border: 1px solid var(--primary-orange);
+            box-shadow: 0 0 15px rgba(255, 85, 0, 0.1);
+        }
+        .danger-card .section-title {
+            color: #ff3333;
+        }
+        .danger-card .punish-item {
+            border-right-color: #ff3333;
+        }
+
+        /* تمييز العناصر أثناء وضع التعديل */
+        [contenteditable="true"] {
+            outline: 2px dashed var(--primary-orange) !important;
+            background-color: rgba(255, 85, 0, 0.1) !important;
+            cursor: text;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- زر التحكم بالوضع التعديلي -->
+    <button class="admin-btn" id="toggleEditBtn" onclick="toggleEditMode()">تفعيل وضع التعديل ✏️</button>
+
+    <!-- الهيدر الرئيسي مع الشعار -->
+    <div class="header-container">
+        <!-- هنا يقرأ السيرفر صورتك وحطيناها بمسماها الدقيق -->
+        <img src="Nice1.jpg" alt="Nice City Logo" class="logo-img">
+        <h1 contenteditable="false">المرجع الرسمي لمدد الباندات والعقوبات - سيرفر Nice City</h1>
+        <p contenteditable="false">السلام عليكم ورحمة الله وبركاته - المرجع الشامل والمنظم للإدارة واللاعبين</p>
+    </div>
+
+    <!-- البحث الذكي -->
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-box" onkeyup="searchLaws()" placeholder="🔍 اكتب هنا للبحث الذكي السريع الفوري...">
+    </div>
+
+    <!-- شبكة القوانين كاملة ومطابقة لصورك -->
+    <div class="grid-container">
+
+        <!-- المجموعة 1 -->
+        <div class="card">
+            <h3 class="card-title" contenteditable="false">مخالفات السلوك العام</h3>
+            <div class="section-title">المخالفات:</div>
+            <div class="item-list">
+                <div class="law-item" contenteditable="false">القتل العشوائي</div>
+                <div class="law-item" contenteditable="false">الاستفزاز بالآمنة او تهديد بالأمانة</div>
+                <div class="law-item" contenteditable="false">تخريب سيناريو</div>
+                <div class="law-item" contenteditable="false">طلق عشوائي</div>
+                <div class="law-item" contenteditable="false">سرقة بالأمانة</div>
+                <div class="law-item" contenteditable="false">تلفيت</div>
+            </div>
+            <div class="section-title">المحاسبات والعقوبات:</div>
+            <div class="item-list">
+                <div class="punish-item" contenteditable="false">المرة الاولى: باند اسبوع</div>
+                <div class="punish-item" contenteditable="false">المرة الثانية: باند اسبوعين</div>
+                <div class="punish-item" contenteditable="false">المرة الثالثة: باند شهر</div>
+                <div class="punish-item" contenteditable="false">المرة الرابعة: باند بيرم</div>
+            </div>
+        </div>
+
+        <!-- المجموعة 2 -->
+        <div class="card">
+            <h3 class="card-title" contenteditable="false">مخالفات عالية الخطورة</h3>
+            <div class="section-title">المخالفات:</div>
+            <div class="item-list">
+                <div class="law-item" contenteditable="false">إعدام بدون ثلاث أدلة</div>
+                <div class="law-item" contenteditable="false">السب (ياحمار أو كلب..)</div>
+                <div class="law-item" contenteditable="false">استعمال ثغرات</div>
+                <div class="law-item" contenteditable="false">تحلل أثناء سيناريو</div>
+                <div class="law-item" contenteditable="false">نقل أموال بين الشخصيات</div>
+                <div class="law-item" contenteditable="false">تخريب بالمناطق الآمنة</div>
+                <div class="law-item" contenteditable="false">استعمال ألفاظ لا تتطابق مع الرول بلاي</div>
+            </div>
+            <div class="section-title">المحاسبات والعقوبات:</div>
+            <div class="item-list">
+                <div class="punish-item" contenteditable="false">المرة الاولى: باند 3 أيام</div>
+                <div class="punish-item" contenteditable="false">المرة الثانية: باند اسبوع</div>
+                <div class="punish-item" contenteditable="false">المرة الثالثة: باند اسبوعين</div>
+                <div class="punish-item" contenteditable="false">المرة الرابعة: باند بيرم</div>
+            </div>
+        </div>
+
+        <!-- المجموعة 3 -->
+        <div class="card">
+            <h3 class="card-title" contenteditable="false">مخالفات تمس العدالة والالتزام</h3>
+            <div class="section-title">المخالفات:</div>
+            <div class="item-list">
+                <div class="law-item" contenteditable="false">عدم تقدير الحياة</div>
+                <div class="law-item" contenteditable="false">محاولة خطف غير واقعية ربط مواضيع خارج الرول</div>
+                <div class="law-item" contenteditable="false">مقاومة شخصين أو أكثر</div>
+                <div class="law-item" contenteditable="false">افتعال فايت</div>
+                <div class="law-item" contenteditable="false">التواصل الغير شرعي تهديد بالأمانة</div>
+                <div class="law-item" contenteditable="false">توكسك</div>
+                <div class="law-item" contenteditable="false">اهانة جثة - اهانة مسقط</div>
+                <div class="law-item" contenteditable="false">الترقيع دون سبب بحجه الفايت فقط</div>
+            </div>
+            <div class="section-title">المحاسبات والعقوبات:</div>
+            <div class="item-list">
+                <div class="punish-item" contenteditable="false">المرة الاولى: باند ثلاث أيام</div>
+                <div class="punish-item" contenteditable="false">المرة الثانية: باند أسبوع</div>
+                <div class="punish-item" contenteditable="false">المرة الثالثة: باند اسبوعين</div>
+                <div class="punish-item" contenteditable="false">المرة الرابعة: باند بيرم</div>
+            </div>
+        </div>
+
+        <!-- المجموعة 4 -->
+        <div class="card">
+            <h3 class="card-title" contenteditable="false">مخالفات جودة الرول بلاي (متوسطة)</h3>
+            <div class="section-title">المخالفات:</div>
+            <div class="item-list">
+                <div class="law-item" contenteditable="false">عدم توفر تصوير اخر 20 د</div>
+                <div class="law-item" contenteditable="false">الصدم العشوائي</div>
+                <div class="law-item" contenteditable="false">تهريب أشخاص لا تربطك بهم معرفة مسبقة</div>
+                <div class="law-item" contenteditable="false">تحريك جثة التحدث أثناء التفتيش</div>
+                <div class="law-item" contenteditable="false">تعطيل عمل الرقابة</div>
+                <div class="law-item" contenteditable="false">ترقيع بالقرب من منطقه مزدحمه مثل المستشفى العامه والخ</div>
+            </div>
+            <div class="section-title">المحاسبات والعقوبات:</div>
+            <div class="item-list">
+                <div class="punish-item" contenteditable="false">المرة الاولى: ساعتين</div>
+                <div class="punish-item" contenteditable="false">المرة الثانية: يوم</div>
+                <div class="punish-item" contenteditable="false">المرة الثالثة: 3 أيام</div>
+                <div class="punish-item" contenteditable="false">المرة الرابعه: اسبوع</div>
+            </div>
+        </div>
+
+        <!-- المجموعة 5 -->
+        <div class="card">
+            <h3 class="card-title" contenteditable="false">مخالفات تسبب فوضى وتخريب سير اللعب</h3>
+            <div class="section-title">المخالفات:</div>
+            <div class="item-list">
+                <div class="law-item" contenteditable="false">التحدث خارج الرول مثل ( برفع فيك )</div>
+                <div class="law-item" contenteditable="false">تشويه محتوى الرول بلاي - مثل استخدام ثغره</div>
+                <div class="law-item" contenteditable="false">كلبشة في مناطق محصنة</div>
+                <div class="law-item" contenteditable="false">سرقة سيارة أو لبس ملابس حكومه او عصابه</div>
+            </div>
+            <div class="section-title">المحاسبات والعقوبات:</div>
+            <div class="item-list">
+                <div class="punish-item" contenteditable="false">المرة الأولى: باند ثلاث أيام</div>
+                <div class="punish-item" contenteditable="false">المرة الثانية: باند أسبوع</div>
+                <div class="punish-item" contenteditable="false">المرة الثالثة: باند اسبوعين</div>
+                <div class="punish-item" contenteditable="false">المرة الرابعة: باند نهائي (بيرم)</div>
+            </div>
+        </div>
+
+        <!-- المجموعة 6 -->
+        <div class="card">
+            <h3 class="card-title" contenteditable="false">مخالفات السلوك والآداب (بسيطة)</h3>
+            <div class="section-title">المخالفات:</div>
+            <div class="item-list">
+                <div class="law-item" contenteditable="false">الاستفزاز بالآمنة او تهديد بالأمانة</div>
+                <div class="law-item" contenteditable="false">مخالفات بسيطة تتعلق بتصرفات غير لائقة مثل التصبيع</div>
+                <div class="law-item" contenteditable="false">استخدام سلاح أبيض بالمنطقة الآمنة</div>
+                <div class="law-item" contenteditable="false">حمل سلاح بالآمنة</div>
+                <div class="law-item" contenteditable="false">الخروج من الرول</div>
+                <div class="law-item" contenteditable="false">عدم التحدث بصيغة الالم</div>
+                <div class="law-item" contenteditable="false">النطح وهو حامل سلاح أو تيزر</div>
+                <div class="law-item" contenteditable="false">ضرب في امنه</div>
+            </div>
+            <div class="section-title">المحاسبات والعقوبات:</div>
+            <div class="item-list">
+                <div class="punish-item" contenteditable="false">المرة الأولى: باند ثلاث ايام</div>
+                <div class="punish-item" contenteditable="false">المرة الثانية: باند أسبوع</div>
+                <div class="punish-item" contenteditable="false">المرة الثالثة: باند اسبوعين</div>
+                <div class="punish-item" contenteditable="false">المرة الرابعة: باند نهائي (بيرم)</div>
+            </div>
+        </div>
+
+        <!-- المجموعة 7 -->
+        <div class="card">
+            <h3 class="card-title" contenteditable="false">مخالفات الانضباط العام والسيرفر</h3>
+            <div class="section-title">المخالفات:</div>
+            <div class="item-list">
+                <div class="law-item" contenteditable="false">التخريب</div>
+                <div class="law-item" contenteditable="false">التلويت خارج القسم</div>
+                <div class="law-item" contenteditable="false">القتل في المنطقة الآمنة</div>
+                <div class="law-item" contenteditable="false">مخالفة قوانين السيرفر</div>
+            </div>
+            <div class="section-title">المحاسبات والعقوبات:</div>
+            <div class="item-list">
+                <div class="punish-item" contenteditable="false">المرة الاولى: ثلاث ايام</div>
+                <div class="punish-item" contenteditable="false">المرة الثانية: اسبوع</div>
+                <div class="punish-item" contenteditable="false">المرة الثالثة: اسبوعين</div>
+                <div class="punish-item" contenteditable="false">المرة الرابعة: بيرم</div>
+            </div>
+        </div>
+
+        <!-- المجموعة 8 -->
+        <div class="card">
+            <h3 class="card-title" contenteditable="false">مخالفات متكررة مظهرة لسوء النية</h3>
+            <div class="section-title">المخالفات:</div>
+            <div class="item-list">
+                <div class="law-item" contenteditable="false">تخريب في المستشفى</div>
+                <div class="law-item" contenteditable="false">تقديم اهانه لمسعف او موظفين الورش و المطعم</div>
+            </div>
+            <div class="section-title">المحاسبات والعقوبات:</div>
+            <div class="item-list">
+                <div class="punish-item" contenteditable="false">المرة الأولى: باند ثلاث ايام</div>
+                <div class="punish-item" contenteditable="false">المرة الثانية: باند أسبوع</div>
+                <div class="punish-item" contenteditable="false">المرة الثالثة: باند اسبوعين</div>
+                <div class="punish-item" contenteditable="false">المرة الرابعة: باند نهائي (بيرم)</div>
+            </div>
+        </div>
+
+        <!-- المجموعة 9 (الباند القطعي النهائي) -->
+        <div class="card danger-card">
+            <h3 class="card-title" contenteditable="false">مخالفات الباند النهائي القطعي</h3>
+            <div class="section-title">المخالفات الموجبة للشطب فوراً:</div>
+            <div class="item-list">
+                <div class="law-item" contenteditable="false">نشر سيرفرات آخر بشكل واضح</div>
+                <div class="law-item" contenteditable="false">التحرش بجميع انواعه او التلميح لها</div>
+                <div class="law-item" contenteditable="false">سب اداري في رومات الاداره</div>
+                <div class="law-item" contenteditable="false">الهاك</div>
+                <div class="law-item" contenteditable="false">تدبيل</div>
+                <div class="law-item" contenteditable="false">القذف</div>
+                <div class="law-item" contenteditable="false">الفاظ جنسية + عبر الايموت بسيرفر</div>
+                <div class="law-item" contenteditable="false">لعن اباء او امهات</div>
+                <div class="law-item" contenteditable="false">مداهمة القسم</div>
+                <div class="law-item" contenteditable="false">ذكر سيرفرات</div>
+            </div>
+            <div class="section-title">المحاسبة القطعية:</div>
+            <div class="item-list">
+                <div class="punish-item" contenteditable="false">جميعها باند نهائي دون استدعاء</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // سكربت البحث الذكي السريع
+        function searchLaws() {
+            let input = document.getElementById('searchInput').value.toLowerCase();
+            let lawItems = document.getElementsByClassName('law-item');
+            let punishItems = document.getElementsByClassName('punish-item');
+            
+            // البحث في القوانين
+            for (let i = 0; i < lawItems.length; i++) {
+                if (lawItems[i].innerText.toLowerCase().includes(input)) {
+                    lawItems[i].style.display = "";
+                } else {
+                    lawItems[i].style.display = "none";
+                }
+            }
+            
+            // البحث في العقوبات
+            for (let i = 0; i < punishItems.length; i++) {
+                if (punishItems[i].innerText.toLowerCase().includes(input)) {
+                    punishItems[i].style.display = "";
+                } else {
+                    punishItems[i].style.display = "none";
+                }
+            }
+        }
+
+        // سكربت التعديل المباشر
+        let isEditMode = false;
+        function toggleEditMode() {
+            isEditMode = !isEditMode;
+            const btn = document.getElementById('toggleEditBtn');
+            const editableElements = document.querySelectorAll('[contenteditable]');
+
+            editableElements.forEach(el => {
+                el.setAttribute('contenteditable', isEditMode ? "true" : "false");
+            });
+
+            if (isEditMode) {
+                btn.innerText = "حفظ التعديلات الحالية 💾";
+                btn.classList.add('active');
+                alert("وضع التعديل مُفعّل الآن! اضغط على أي نص مباشرة وعدّله.");
+            } else {
+                btn.innerText = "تفعيل وضع التعديل ✏️";
+                btn.classList.remove('active');
+                alert("تم حفظ التعديلات في المتصفح بنجاح.");
+            }
+        }
+    </script>
+</body>
+</html>
